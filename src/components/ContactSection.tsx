@@ -72,9 +72,35 @@ const ContactSection = () => {
             <div className="contact-socials">
               <span className="eyebrow">FIND ME ONLINE</span>
               <div className="social-icon-row">
-                <a href="https://www.behance.net/pralayaswain" aria-label="Behance" title="Behance" target="_blank" rel="noreferrer"><BehanceMark /></a>
-                <span title="Instagram profile to be added" aria-label="Instagram profile to be added"><Instagram size={19} /></span>
-                <a href="https://www.linkedin.com/in/pralayankarswain" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noreferrer"><Linkedin size={19} /></a>
+                <a
+  href="https://www.behance.net/pralayaswain"
+  aria-label="Behance"
+  title="Behance"
+  target="_blank"
+  rel="noreferrer"
+>
+  <BehanceMark />
+</a>
+
+<a
+  href="https://www.instagram.com/human404.ai/"
+  aria-label="Instagram"
+  title="Instagram"
+  target="_blank"
+  rel="noreferrer"
+>
+  <Instagram size={19} />
+</a>
+
+<a
+  href="https://www.linkedin.com/in/pralayankar-swain/"
+  aria-label="LinkedIn"
+  title="LinkedIn"
+  target="_blank"
+  rel="noreferrer"
+>
+  <Linkedin size={19} />
+</a>
               </div>
             </div>
           </Reveal>
