@@ -10,9 +10,35 @@ const Footer = () => {
         <div className="footer-main">
           <div><a className="footer-wordmark" href="/#home">Pralayankar Swain<span>.</span></a><p>Brand Identity &amp; Visual Communication</p></div>
           <div className="footer-socials" aria-label="Social links">
-            <a href="https://www.behance.net/pralayaswain" target="_blank" rel="noreferrer" aria-label="Behance" title="Behance"><BehanceMark /></a>
-            <span title="Instagram profile to be added" aria-label="Instagram profile to be added"><Instagram size={18} /></span>
-            <a href="https://www.linkedin.com/in/pralayankarswain" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={18} /></a>
+            <a
+  href="https://www.behance.net/pralayaswain"
+  aria-label="Behance"
+  title="Behance"
+  target="_blank"
+  rel="noreferrer"
+>
+  <BehanceMark />
+</a>
+
+<a
+  href="https://www.instagram.com/human404.ai/"
+  aria-label="Instagram"
+  title="Instagram"
+  target="_blank"
+  rel="noreferrer"
+>
+  <Instagram size={19} />
+</a>
+
+<a
+  href="https://www.linkedin.com/in/pralayankar-swain/"
+  aria-label="LinkedIn"
+  title="LinkedIn"
+  target="_blank"
+  rel="noreferrer"
+>
+  <Linkedin size={19} />
+</a>
           </div>
           <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><ArrowUp size={16} /> Back to top</button>
         </div>
