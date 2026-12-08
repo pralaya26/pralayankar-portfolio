@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -582,3 +583,561 @@ html.dark .timeline-period { color: var(--silver); }
 
 .hero-person-name { margin: -10px 0 17px; color: var(--text); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(31px, 3.8vw, 49px); font-weight: 500; letter-spacing: -.025em; line-height: 1; }
 @media (max-width: 460px) { .hero-person-name { margin: -4px 0 16px; font-size: 35px; } }
+
+
+/* BLACK + ROYAL BLUE THEME */
+
+html.dark {
+  --bg: #08090D;
+  --bg-alt: #0D1018;
+  --surface: #111722;
+  --surface-raised: #171F2D;
+
+  --text: #F3F5F8;
+  --text-muted: #AAB3C2;
+
+  --brand-accent: #526B91;
+  --header-bg: rgba(8, 9, 13, .82);
+
+  --line: rgba(82, 107, 145, .22);
+  --shadow: 0 20px 65px rgba(0, 0, 0, .45);
+}
+
+/* Black hero and section backgrounds */
+html.dark body,
+html.dark .site-root {
+  background: #08090D;
+}
+
+html.dark .hero-section,
+html.dark .skills-section,
+html.dark .projects-section,
+html.dark .interests-section {
+  background: #08090D;
+}
+
+html.dark .about-section,
+html.dark .experience-section,
+html.dark .achievements-section,
+html.dark .contact-section {
+  background: #0D1018;
+}
+
+/* Royal blue hover glow */
+html.dark .button:hover,
+html.dark .feature-card:hover,
+html.dark .skill-group:hover,
+html.dark .interest-card:hover,
+html.dark .category-card:hover,
+html.dark .recognition-card:hover {
+  border-color: #526B91;
+  box-shadow:
+    0 0 0 1px rgba(82, 107, 145, .16),
+    0 0 24px rgba(82, 107, 145, .20),
+    0 12px 35px rgba(0, 0, 0, .35);
+}
+
+/* Smooth blue hover on project images */
+html.dark .category-card:hover .category-image {
+  filter: brightness(1.08);
+}
+
+/* Blue hover on navigation */
+html.dark .nav-link:hover,
+html.dark .nav-link.active {
+  color: #B7C5D8;
+}
+
+html.dark .nav-link::after {
+  background: #526B91;
+}
+
+/* Theme toggle */
+html.dark .theme-toggle:hover {
+  border-color: #526B91;
+  box-shadow: 0 0 20px rgba(82, 107, 145, .25);
+}
+
+/* =================================================
+   CONTINUOUS BLACK BACKGROUND — ALL SECTIONS
+================================================= */
+
+html,
+html.dark,
+body,
+#root,
+.site-root,
+.inner-page {
+  background-color: #08090D !important;
+}
+
+.hero-section,
+.about-section,
+.skills-section,
+.experience-section,
+.projects-section,
+.achievements-section,
+.interests-section,
+.contact-section,
+.section {
+  background-color: #08090D !important;
+  background-image: none;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+/* Remove unwanted section separators */
+.site-root > section,
+.site-root main > section {
+  border-top: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+/* Keep cards visually separate */
+.feature-card,
+.skill-group,
+.interest-card,
+.category-card,
+.recognition-card,
+.contact-form-panel {
+  background-color: #111722;
+}
+
+/* Keep subtle Royal Blue hover */
+.feature-card:hover,
+.skill-group:hover,
+.interest-card:hover,
+.category-card:hover,
+.recognition-card:hover {
+  border-color: #526B91;
+  box-shadow: 0 0 25px rgba(82, 107, 145, .20);
+}
+
+/* FINAL HERO / SECTION TRANSITION FIX */
+
+html.dark .hero-section {
+  background: #08090D !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Fade the hero grid before the section ends */
+html.dark .hero-grid {
+  background-size: 84px 84px;
+  opacity: 0.055 !important;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 65%,
+    transparent 88%
+  ) !important;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 65%,
+    transparent 88%
+  ) !important;
+}
+
+/* Remove the bottom floating circle */
+html.dark .hero-ambient-two {
+  display: none !important;
+}
+
+/* Remove alternating section backgrounds */
+html.dark .about-section,
+html.dark .skills-section,
+html.dark .experience-section,
+html.dark .projects-section,
+html.dark .achievements-section,
+html.dark .interests-section,
+html.dark .contact-section,
+html.dark .section {
+  background: #08090D !important;
+  border: none !important;
+}
+
+/* Preserve card depth */
+html.dark .feature-card,
+html.dark .skill-group,
+html.dark .interest-card,
+html.dark .category-card,
+html.dark .recognition-card {
+  background-color: #111722;
+}
+
+/* Subtle Royal Blue interaction */
+html.dark .feature-card:hover,
+html.dark .skill-group:hover,
+html.dark .interest-card:hover,
+html.dark .category-card:hover {
+  border-color: #526B91;
+  box-shadow: 0 0 25px rgba(82, 107, 145, .20);
+}
+/* Footer background fix */
+html.dark .site-footer {
+  background: #08090D !important;
+}/* Remove blue glow causing the Hero-to-About seam */
+html.dark .hero-section::before {
+  background: radial-gradient(
+    ellipse at 74% 37%,
+    rgba(82, 107, 145, 0.16),
+    transparent 34%
+  ) !important;
+}/* Hero: remove portrait circles */
+html.dark .portrait-orbit {
+  display: none !important;
+}
+
+/* Hero: make grid very subtle */
+html.dark .hero-grid {
+  opacity: 0.025 !important;
+}
+
+/* About section - transparent portrait */
+html.dark .about-photo-wrap {
+  min-height: 510px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+
+html.dark .about-photo {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  object-position: center bottom;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Floating colour palette */
+.color-picker {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+}
+
+.color-picker-trigger {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #08090D;
+  border: 1px solid rgba(183, 197, 216, 0.22);
+  color: #F3F5F8;
+}
+
+.color-picker-trigger:hover {
+  border-color: var(--steel);
+  color: var(--steel);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--steel) 25%, transparent);
+}
+
+.color-picker-panel {
+  position: absolute;
+  right: 0;
+  bottom: 62px;
+  width: 215px;
+  padding: 19px;
+  background: #111722;
+  border: 1px solid rgba(183, 197, 216, 0.18);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+}
+
+.color-picker-title {
+  margin: 0 0 16px;
+  color: #AAB3C2;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.color-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.color-option {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.color-option:hover {
+  transform: scale(1.12);
+}
+
+.color-option.active {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px #111722;
+}
+
+.color-selected {
+  display: block;
+  margin-top: 17px;
+  color: #F3F5F8;
+  font-size: 11px;
+}
+/* =========================================
+   DYNAMIC ACCENT COLOUR — PALETTE SYSTEM
+========================================= */
+
+/* Hero heading and name */
+html.dark .hero-role,
+html.dark .hero-role em,
+html.dark .hero-person-name {
+  color: var(--steel) !important;
+}
+
+/* Accent icons */
+html.dark .feature-icon,
+html.dark .interest-icon,
+html.dark .skill-group-heading,
+html.dark .recognition-icon,
+html.dark .contact-method-icon,
+html.dark .feature-icon svg,
+html.dark .interest-icon svg {
+  color: var(--steel) !important;
+}
+
+/* Accent text and decorative elements */
+html.dark .timeline-period,
+html.dark .timeline-company,
+html.dark .timeline-arrow,
+html.dark .education-period,
+html.dark .category-index,
+html.dark .category-content-arrow,
+html.dark .copy-email,
+html.dark .featured-project-meta small,
+html.dark .featured-project-meta > svg {
+  color: var(--steel) !important;
+}
+
+/* Card borders and hover effects */
+html.dark .feature-card,
+html.dark .skill-group,
+html.dark .interest-card,
+html.dark .category-card,
+html.dark .recognition-card,
+html.dark .featured-project-card {
+  border-color: color-mix(in srgb, var(--steel) 22%, transparent);
+}
+
+html.dark .feature-card:hover,
+html.dark .skill-group:hover,
+html.dark .interest-card:hover,
+html.dark .category-card:hover,
+html.dark .recognition-card:hover,
+html.dark .featured-project-card:hover {
+  border-color: var(--steel) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--steel) 16%, transparent),
+    0 0 25px color-mix(in srgb, var(--steel) 20%, transparent);
+}
+
+/* Buttons */
+html.dark .button-primary {
+  background: var(--steel) !important;
+  border-color: var(--steel) !important;
+  color: #FFFFFF !important;
+}
+
+html.dark .button-secondary {
+  border-color: var(--steel);
+}
+
+html.dark .button-secondary svg {
+  color: var(--steel);
+}
+
+html.dark .button:hover {
+  border-color: var(--steel);
+}
+
+/* Navigation and palette */
+html.dark .nav-link::after {
+  background: var(--steel) !important;
+}
+
+html.dark .theme-toggle:hover,
+.color-picker-trigger:hover {
+  border-color: var(--steel) !important;
+  color: var(--steel) !important;
+}
+
+/* Keep backgrounds and normal text unchanged */
+html.dark .site-root,
+html.dark body,
+html.dark .section,
+html.dark .feature-card,
+html.dark .skill-group,
+html.dark .interest-card {
+  color: var(--text);
+}
+
+/* =========================================
+   HERO TYPOGRAPHY — POPPINS
+========================================= */
+
+.hero-copy {
+  text-align: left;
+}
+
+.hero-intro-heading {
+  margin: 0 0 2px;
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.hero-intro-light {
+  font-weight: 400;
+}
+
+.hero-hi {
+  font-size: clamp(40px, 10vw, 35px);
+}
+
+.hero-name-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 20px;
+  font-family: 'Poppins', sans-serif;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+.hero-first-name {
+  color: var(--steel);
+  font-size: clamp(48px, 6.2vw, 82px);
+  font-weight: 900;
+}
+
+.hero-last-name {
+  color: #FFFFFF !important;
+  font-size: clamp(43px, 5.5vw, 72px);
+  font-weight: 700;
+}
+
+.hero-role-heading {
+  margin: 0;
+  color: var(--steel);
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(53px, 7vw, 94px);
+  font-weight: 900;
+  letter-spacing: -.001em;
+  line-height: .92;
+}
+
+.hero-specialty {
+  max-width: 100%;
+  margin: 10px 0 0;
+  color: var(--steel);
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(16px, 1.20vw, 20px);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .10em;
+  text-align: left;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .hero-name-heading {
+    margin-bottom: 17px;
+  }
+
+  .hero-first-name {
+    font-size: clamp(43px, 10vw, 68px);
+  }
+
+  .hero-last-name {
+    font-size: clamp(39px, 9vw, 61px);
+  }
+
+  .hero-role-heading {
+    font-size: clamp(49px, 11.5vw, 76px);
+  }
+
+  .hero-specialty {
+    max-width: 360px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 460px) {
+  .hero-intro-heading {
+    font-size: 18px;
+  }
+
+  .hero-first-name {
+    font-size: clamp(38px, 10.5vw, 49px);
+  }
+
+  .hero-last-name {
+    font-size: clamp(35px, 9.5vw, 45px);
+  }
+
+  .hero-role-heading {
+    font-size: clamp(45px, 12vw, 58px);
+  }
+
+  .hero-specialty {
+    font-size: 9px;
+    letter-spacing: .07em;
+  }
+}
+
+/* Dynamic palette support for new Hero headings */
+html.dark .hero-first-name,
+html.dark .hero-last-name,
+html.dark .hero-role-heading {
+  color: var(--steel) !important;
+}
+html.dark .hero-last-name {
+  color: #FFFFFF !important;
+}
+/* Transparent Navigation */
+.site-header,
+.site-header.is-scrolled {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+}
+.timeline-company-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.timeline-company-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  background: transparent;
+  display: block;
+  flex-shrink: 0;
+}

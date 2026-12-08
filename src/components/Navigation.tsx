@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
+
 
 const links = [
   { label: 'Home', id: 'home' },
@@ -61,12 +61,16 @@ const Navigation = () => {
               </button>
             ))}
           </nav>
-          <div className="nav-actions">
-            <ThemeToggle />
-            <button className="mobile-menu-toggle" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+         <div className="nav-actions">
+  <button
+    className="mobile-menu-toggle"
+    aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+    aria-expanded={menuOpen}
+    onClick={() => setMenuOpen((v) => !v)}
+  >
+    {menuOpen ? <X size={20} /> : <Menu size={20} />}
+  </button>
+</div>
         </div>
       </header>
       {menuOpen && (

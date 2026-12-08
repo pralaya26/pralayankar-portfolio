@@ -1,35 +1,83 @@
+
 import { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Palette, Check } from 'lucide-react';
+
+const accentColors = [
+  { name: 'Royal Blue', value: '#526B91' },
+  { name: 'Purple', value: '#9274D8' },
+  { name: 'Emerald', value: '#45A88A' },
+  { name: 'Orange', value: '#E69A55' },
+  { name: 'Rose', value: '#D77D91' },
+  { name: 'Cyan', value: '#55AFC4' },
+];
 
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeColor, setActiveColor] = useState('#526B91');
 
   useEffect(() => {
-    const saved = window.localStorage.getItem('theme');
-    const dark = saved ? saved === 'dark' : true;
-    setIsDark(dark);
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const savedColor = localStorage.getItem('accent-color') || '#526B91';
+
+    setActiveColor(savedColor);
+    document.documentElement.style.setProperty('--steel', savedColor);
+    document.documentElement.style.setProperty('--brand-accent', savedColor);
+
+    document.documentElement.classList.add('dark');
+    document.documentElement.dataset.theme = 'dark';
   }, []);
 
-  const toggleTheme = () => {
-    const nextDark = !isDark;
-    setIsDark(nextDark);
-    document.documentElement.classList.toggle('dark', nextDark);
-    document.documentElement.dataset.theme = nextDark ? 'dark' : 'light';
-    window.localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+  const changeColor = (color: string) => {
+    setActiveColor(color);
+
+    document.documentElement.style.setProperty('--steel', color);
+    document.documentElement.style.setProperty('--brand-accent', color);
+
+    localStorage.setItem('accent-color', color);
   };
 
   return (
-    <button
-      type="button"
-      className="theme-toggle"
-      onClick={toggleTheme}
-      aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
-      title={`Switch to ${isDark ? 'light' : 'dark'} theme`}
-    >
-      {isDark ? <Sun size={18} strokeWidth={1.8} /> : <Moon size={18} strokeWidth={1.8} />}
-    </button>
+    <div className="color-picker">
+      {isOpen && (
+        <div className="color-picker-panel">
+          <p className="color-picker-title">CHOOSE YOUR ACCENT</p>
+
+          <div className="color-options">
+            {accentColors.map((color) => (
+              <button
+                key={color.value}
+                type="button"
+                className={`color-option ${
+                  activeColor === color.value ? 'active' : ''
+                }`}
+                style={{ backgroundColor: color.value }}
+                onClick={() => changeColor(color.value)}
+                aria-label={color.name}
+                title={color.name}
+              >
+                {activeColor === color.value && (
+                  <Check size={15} color="#FFFFFF" />
+                )}
+              </button>
+            ))}
+          </div>
+
+          <span className="color-selected">
+            {accentColors.find((color) => color.value === activeColor)?.name}
+          </span>
+        </div>
+      )}
+
+      <button
+        type="button"
+        className="theme-toggle color-picker-trigger"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label="Choose accent colour"
+        aria-expanded={isOpen}
+        title="Choose accent colour"
+      >
+        <Palette size={19} strokeWidth={1.8} />
+      </button>
+    </div>
   );
 };
 

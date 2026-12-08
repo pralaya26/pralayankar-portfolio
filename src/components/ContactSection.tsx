@@ -56,7 +56,7 @@ const ContactSection = () => {
   return (
     <section id="contact" className="section contact-section">
       <div className="section-shell">
-        <Reveal className="section-kicker-row"><span className="eyebrow">07 / LET’S MAKE SOMETHING MEANINGFUL</span><span className="section-index">CONTACT — 07</span></Reveal>
+        
         <div className="contact-heading">
           <Reveal><h2 className="section-title">Have a project in <em>mind?</em></h2></Reveal>
           <Reveal delay={80}><p className="section-lead">Whether you have a clear brief or just an early idea, I’d be happy to hear from you.</p></Reveal>

@@ -11,10 +11,7 @@ const groups = [
 const SkillsSection = () => (
   <section id="skills" className="section skills-section">
     <div className="section-shell">
-      <Reveal className="section-kicker-row">
-        <span className="eyebrow">02 / WHAT I WORK WITH</span>
-        <span className="section-index">SKILLS — 02</span>
-      </Reveal>
+      
       <Reveal>
         <h2 className="section-title">Skills &amp; <em>expertise.</em></h2>
         <p className="section-lead">A mix of creative thinking, design tools and visual disciplines.</p>

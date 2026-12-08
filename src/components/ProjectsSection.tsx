@@ -6,7 +6,7 @@ import Reveal from './Reveal';
 const ProjectsSection = () => (
   <section id="projects" className="section projects-section">
     <div className="section-shell">
-      <Reveal className="section-kicker-row"><span className="eyebrow">04 / SELECTED CREATIVE WORK</span><span className="section-index">PORTFOLIO — 04</span></Reveal>
+     
       <div className="section-heading-split project-heading">
         <Reveal><h2 className="section-title">A collection of <em>visual stories.</em></h2></Reveal>
         <Reveal delay={100}><p className="section-lead">Browse by design discipline and explore collections of visual work, from identity systems to editorial compositions.</p></Reveal>

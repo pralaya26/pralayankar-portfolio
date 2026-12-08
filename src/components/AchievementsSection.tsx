@@ -10,7 +10,7 @@ const education = [
 const AchievementsSection = () => (
   <section id="achievements" className="section achievements-section">
     <div className="section-shell">
-      <Reveal className="section-kicker-row"><span className="eyebrow">05 / LEARNING & RECOGNITION</span><span className="section-index">CREDENTIALS — 05</span></Reveal>
+      
       <Reveal><h2 className="section-title">Learning &amp; <em>milestones.</em></h2><p className="section-lead">A record of learning, growth and milestones. Verified details will be added before launch.</p></Reveal>
       <div className="achievement-layout">
         <div className="education-column">

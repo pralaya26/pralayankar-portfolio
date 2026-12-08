@@ -13,7 +13,7 @@ const interests = [
 const InterestsSection = () => (
   <section id="interests" className="section interests-section">
     <div className="section-shell">
-      <Reveal className="section-kicker-row"><span className="eyebrow">06 / BEYOND THE CANVAS</span><span className="section-index">INTERESTS — 06</span></Reveal>
+      
       <Reveal><h2 className="section-title">Curiosity keeps me <em>creating.</em></h2><p className="section-lead">The ideas, references and interests that keep my creative practice moving.</p></Reveal>
       <div className="interest-grid">
         {interests.map((item, index) => {
